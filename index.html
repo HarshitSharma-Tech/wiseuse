@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardMax — Smart Card Benefit Activation Engine</title>
+  <meta name="description" content="Automatically optimize and activate your credit card benefits before they expire. Never leave money on the table again." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+          <line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+      </div>
+      <span class="logo-text">CardMax</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="optimizer" onclick="navigateTo('optimizer')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Optimizer</span>
+      </button>
+      <button class="nav-item" data-page="cards" onclick="navigateTo('cards')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>My Cards</span>
+      </button>
+      <button class="nav-item" data-page="stacking" onclick="navigateTo('stacking')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Stacking</span>
+      </button>
+      <button class="nav-item" data-page="conflicts" onclick="navigateTo('conflicts')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Conflicts</span>
+      </button>
+      <button class="nav-item" data-page="whatif" onclick="navigateTo('whatif')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>What-If</span>
+      </button>
+      <button class="nav-item" data-page="heatmap" onclick="navigateTo('heatmap')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Heatmap</span>
+      </button>
+      <button class="nav-item" data-page="autopilot" onclick="navigateTo('autopilot')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Autopilot</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="autopilot-badge" id="autopilotBadge">
+        <div class="autopilot-dot"></div>
+        <span>Autopilot Active</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title" id="pageTitle">
+          <h1>Dashboard</h1>
+          <p class="page-subtitle">Your benefit optimization overview</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-date" id="headerDate"></div>
+        <div class="notification-bell" onclick="toggleNotifications()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-count" id="notifCount">3</span>
+        </div>
+        <div class="user-avatar">
+          <span>H</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notifPanel">
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <button onclick="toggleNotifications()">✕</button>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+
+    <!-- ======================== DASHBOARD PAGE ======================== -->
+    <section class="page active" id="page-dashboard">
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-card kpi-total">
+          <div class="kpi-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-value" id="kpiTotalValue">₹0</span>
+            <span class="kpi-label">Total Benefit Value</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-captured">
+          <div class="kpi-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-value" id="kpiCaptured">₹0</span>
+            <span class="kpi-label">Value Captured</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-wasted">
+          <div class="kpi-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-value" id="kpiWasted">₹0</span>
+            <span class="kpi-label">Value Wasted</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-rate">
+          <div class="kpi-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-value" id="kpiRate">0%</span>
+            <span class="kpi-label">Capture Rate</span>
+          </div>
+          <div class="kpi-rank" id="kpiRank">Top 15%</div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Urgent Benefits -->
+        <div class="dash-card urgent-benefits-card">
+          <div class="card-header">
+            <h3>🔥 Urgent Benefits</h3>
+            <span class="badge badge-danger" id="urgentCount">0</span>
+          </div>
+          <div class="urgent-list" id="urgentList"></div>
+        </div>
+
+        <!-- Capture Rate Ring -->
+        <div class="dash-card capture-ring-card">
+          <div class="card-header">
+            <h3>📊 Capture Rate</h3>
+          </div>
+          <div class="ring-container">
+            <svg class="capture-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#ringGradient)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" id="captureRingPath" transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-value" id="ringValue">0%</span>
+              <span class="ring-label">captured</span>
+            </div>
+          </div>
+          <div class="ring-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#10b981"></span> Claimed</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span> Pending</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#ef4444"></span> Expired</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="dash-card activity-card">
+          <div class="card-header">
+            <h3>⚡ Recent Activity</h3>
+          </div>
+          <div class="activity-feed" id="activityFeed"></div>
+        </div>
+
+        <!-- Spend Triggered Benefits -->
+        <div class="dash-card spend-triggered-card">
+          <div class="card-header">
+            <h3>🛍️ Spend-Triggered Activations</h3>
+            <span class="badge badge-info" id="spendTriggerCount">0</span>
+          </div>
+          <div class="spend-list" id="spendList"></div>
+        </div>
+
+        <!-- Velocity Scores -->
+        <div class="dash-card velocity-card">
+          <div class="card-header">
+            <h3>🚀 Easy Wins</h3>
+            <span class="subtext">High value, low effort</span>
+          </div>
+          <div class="velocity-list" id="velocityList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== OPTIMIZER PAGE ======================== -->
+    <section class="page" id="page-optimizer">
+      <div class="optimizer-header">
+        <div class="optimizer-info">
+          <h2>Optimization Engine</h2>
+          <p>Our algorithm prioritizes benefits using <strong>value × urgency ÷ effort</strong>, resolving conflicts automatically.</p>
+        </div>
+        <button class="btn-primary" onclick="runOptimizer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Run Optimizer
+        </button>
+      </div>
+
+      <div class="optimizer-grid">
+        <!-- Priority Queue -->
+        <div class="opt-card">
+          <div class="card-header">
+            <h3>📋 Optimized Action Queue</h3>
+            <div class="algo-badge">Greedy Scheduling</div>
+          </div>
+          <div class="priority-queue" id="priorityQueue"></div>
+        </div>
+
+        <!-- Algorithm Visualization -->
+        <div class="opt-card">
+          <div class="card-header">
+            <h3>🧮 Algorithm Breakdown</h3>
+          </div>
+          <div class="algo-viz" id="algoViz">
+            <div class="algo-formula">
+              <div class="formula-box">
+                <span class="formula-label">Priority Score</span>
+                <span class="formula">=</span>
+                <div class="formula-frac">
+                  <span class="frac-top">Value × Urgency Factor</span>
+                  <span class="frac-bot">Effort Score</span>
+                </div>
+              </div>
+            </div>
+            <div class="algo-steps" id="algoSteps"></div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="opt-card full-width">
+          <div class="card-header">
+            <h3>📅 Recommended Action Timeline</h3>
+          </div>
+          <div class="timeline" id="actionTimeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CARDS PAGE ======================== -->
+    <section class="page" id="page-cards">
+      <div class="cards-portfolio" id="cardsPortfolio"></div>
+      <div class="card-benefits-detail" id="cardBenefitsDetail">
+        <p class="select-card-msg">Select a card above to view its benefits</p>
+      </div>
+    </section>
+
+    <!-- ======================== STACKING PAGE ======================== -->
+    <section class="page" id="page-stacking">
+      <div class="stacking-header">
+        <h2>Benefit Stacking Detector</h2>
+        <p>Discover benefits that can be <strong>combined on the same purchase</strong> for maximum value.</p>
+      </div>
+      <div class="stacking-grid" id="stackingGrid"></div>
+    </section>
+
+    <!-- ======================== CONFLICTS PAGE ======================== -->
+    <section class="page" id="page-conflicts">
+      <div class="conflicts-header">
+        <h2>Conflict Resolution Engine</h2>
+        <p>When two benefits <strong>can't both be claimed</strong> on the same item, we pick the winner.</p>
+      </div>
+      <div class="conflicts-list" id="conflictsList"></div>
+    </section>
+
+    <!-- ======================== WHAT-IF PAGE ======================== -->
+    <section class="page" id="page-whatif">
+      <div class="whatif-header">
+        <h2>What-If Scenario Planner</h2>
+        <p>Plan upcoming purchases or trips and see which <strong>dormant benefits activate</strong>.</p>
+      </div>
+      <div class="whatif-container">
+        <div class="whatif-input-panel">
+          <h3>Plan an Event</h3>
+          <div class="whatif-form">
+            <div class="form-group">
+              <label>Event Type</label>
+              <select id="whatifType">
+                <option value="travel">✈️ Travel / Flight</option>
+                <option value="hotel">🏨 Hotel Stay</option>
+                <option value="electronics">💻 Electronics Purchase</option>
+                <option value="dining">🍽️ Dining</option>
+                <option value="shopping">🛒 Shopping</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Estimated Spend</label>
+              <input type="number" id="whatifAmount" placeholder="₹ Amount" value="25000" />
+            </div>
+            <div class="form-group">
+              <label>Planned Date</label>
+              <input type="date" id="whatifDate" />
+            </div>
+            <button class="btn-primary" onclick="runWhatIf()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Analyze Scenario
+            </button>
+          </div>
+        </div>
+        <div class="whatif-results-panel" id="whatifResults">
+          <div class="whatif-placeholder">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <p>Configure a scenario and click "Analyze" to see which benefits activate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== HEATMAP PAGE ======================== -->
+    <section class="page" id="page-heatmap">
+      <div class="heatmap-header">
+        <h2>Benefit Expiry Heatmap</h2>
+        <p>Visual calendar showing <strong>density of expiring benefits</strong> — red zones need action.</p>
+      </div>
+      <div class="heatmap-calendar" id="heatmapCalendar"></div>
+      <div class="heatmap-legend">
+        <span>Less</span>
+        <div class="heatmap-scale">
+          <div class="scale-cell" style="background:rgba(99,102,241,0.1)"></div>
+          <div class="scale-cell" style="background:rgba(99,102,241,0.3)"></div>
+          <div class="scale-cell" style="background:rgba(245,158,11,0.5)"></div>
+          <div class="scale-cell" style="background:rgba(239,68,68,0.7)"></div>
+          <div class="scale-cell" style="background:rgba(239,68,68,1)"></div>
+        </div>
+        <span>More</span>
+      </div>
+    </section>
+
+    <!-- ======================== AUTOPILOT PAGE ======================== -->
+    <section class="page" id="page-autopilot">
+      <div class="autopilot-container">
+        <div class="autopilot-hero">
+          <div class="autopilot-shield">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="url(#shieldGrad)" stroke-width="1.5">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div class="shield-pulse"></div>
+          </div>
+          <h2>Autopilot Mode</h2>
+          <p>Set it and forget it. CardMax automatically queues and files claims in optimal order.</p>
+          <div class="autopilot-toggle-container">
+            <label class="toggle-switch">
+              <input type="checkbox" id="autopilotToggle" onchange="toggleAutopilot()" />
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label" id="autopilotLabel">Disabled</span>
+          </div>
+        </div>
+
+        <div class="autopilot-digest" id="autopilotDigest">
+          <div class="digest-header">
+            <h3>📬 Daily Digest</h3>
+            <span class="digest-date" id="digestDate"></span>
+          </div>
+          <div class="digest-content" id="digestContent"></div>
+        </div>
+
+        <div class="autopilot-settings">
+          <h3>⚙️ Autopilot Settings</h3>
+          <div class="settings-grid">
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-name">Auto-file claims</span>
+                <span class="setting-desc">Automatically submit claims when all documents are available</span>
+              </div>
+              <label class="toggle-switch small">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-name">Smart reminders</span>
+                <span class="setting-desc">Calendar events for critical deadlines</span>
+              </div>
+              <label class="toggle-switch small">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-name">Daily digest email</span>
+                <span class="setting-desc">Summary of actions taken and upcoming deadlines</span>
+              </div>
+              <label class="toggle-switch small">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-name">Minimum claim value</span>
+                <span class="setting-desc">Only auto-file claims above this value</span>
+              </div>
+              <select class="setting-select">
+                <option>₹500</option>
+                <option selected>₹1,000</option>
+                <option>₹2,500</option>
+                <option>₹5,000</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Claim Modal -->
+  <div class="modal-overlay" id="claimModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">File Claim</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="submitClaim()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Submit Claim
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
